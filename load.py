@@ -4,7 +4,7 @@ from sqlalchemy import create_engine
 from dotenv import load_dotenv
 
 load_dotenv()
-url = f"postgresql+psycopg2://postgres:{os.environ['DB_PASSWORD']}@localhost:5432/youtube"
+url = f"postgresql+psycopg2://postgres:{os.environ['DB_PASSWORD']}@{os.getenv('DB_HOST','localhost')}:5432/youtube"
 df = pd.read_csv("clean.csv")
 df.to_sql("videos", create_engine(url), if_exists="replace", index=False)
 print(len(df), "rows loaded")
