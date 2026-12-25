@@ -1,0 +1,12 @@
+services:
+  metabase:
+    image: metabase/metabase:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - mbdata:/mb
+    environment:
+      MB_DB_FILE: /mb/metabase.db
+    user: root
+volumes:
+  mbdata:
