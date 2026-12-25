@@ -8,3 +8,5 @@ url = f"postgresql+psycopg2://postgres:{os.environ['DB_PASSWORD']}@{os.getenv('D
 df = pd.read_csv("clean.csv")
 df.to_sql("videos", create_engine(url), if_exists="replace", index=False)
 print(len(df), "rows loaded")
+df.assign(fetched_at=pd.Timestamp.now(tz="UTC")).to_sql("videos_history", create_engine(url), if_exists="append", index=False)
+print("history saved")
